@@ -183,21 +183,22 @@ jobs:
           tool: cargo-machete
       - run: cargo machete
 
-  # Detects public API breaking changes compared to the latest version published on
-  # crates.io. Only works once the crate is published (otherwise use `baseline-rev`).
-  # Remove `continue-on-error` after the first release.
+  # Detects public API breaking changes compared to the base branch.
+  # Switch to crates.io baseline (remove `baseline-rev`) after the first release.
   semver:
     name: semver-checks
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 20
-    continue-on-error: true
     steps:
       - uses: actions/checkout@v5
         with:
           persist-credentials: false
+          fetch-depth: 0
       - uses: dtolnay/rust-toolchain@stable
       - uses: Swatinem/rust-cache@v2
         with:
           save-if: false
       - uses: obi1kenobi/cargo-semver-checks-action@v2
+        with:
+          baseline-rev: origin/${{ github.base_ref }}
