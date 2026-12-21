@@ -3,15 +3,14 @@
 [![Crates.io](https://img.shields.io/crates/v/miam.svg)](https://crates.io/crates/miam)
 [![Docs.rs](https://img.shields.io/docsrs/miam)](https://docs.rs/miam)
 [![MSRV](https://img.shields.io/badge/MSRV-1.94-blue.svg)](#minimum-supported-rust-version)
-[![License](https://img.shields.io/crates/l/miam.svg)](#license)
+![License](https://img.shields.io/github/license/mathieuhardy/iam-rs)
+
+[![CI](https://github.com/mathieuhardy/iam-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/user/repo/actions)
+![Release](https://img.shields.io/github/v/release/mathieuhardy/iam-rs)
 
 > Pure, dependency-light Identity & Access Management logic for Rust: types,
 > traits and evaluation rules. **No I/O, no storage, no framework.** You bring
 > the implementation.
-
-[![CI](https://github.com/mathieuhardy/iam-rs/actions/workflows/ci.yml/badge.svg)](https://github.com/user/repo/actions)
-![License](https://img.shields.io/github/license/mathieuhardy/iam-rs)
-![Release](https://img.shields.io/github/v/release/mathieuhardy/iam-rs)
 
 ## Why this crate?
 
