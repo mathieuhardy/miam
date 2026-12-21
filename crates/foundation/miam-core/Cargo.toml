@@ -1,5 +1,5 @@
 [package]
-name = "iam-core"
+name = "miam-core"
 version = "0.0.1"
 description = "TODO"
 keywords = ["TODO"]

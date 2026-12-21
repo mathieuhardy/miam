@@ -1,9 +1,5 @@
 # Things to do
 
-## Global
-
-Rename to `miam` because `iam-rs` is already taken.
-
 ## Cargo manifests
 
 [Manifest format](https://doc.rust-lang.org/cargo/reference/manifest.html)
