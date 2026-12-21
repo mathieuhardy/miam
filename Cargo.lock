@@ -3,5 +3,5 @@
 version = 4
 
 [[package]]
-name = "iam-core"
+name = "miam-core"
 version = "0.0.1"
