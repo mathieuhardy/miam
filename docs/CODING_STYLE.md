@@ -679,67 +679,68 @@ pub enum Error {
 
 ---
 
-
-
-
-
-TODO
-
 ## 14. Logging and tracing
 
-### Logging facade?
+### Logging facade
 
 - Use `tracing` for all logging, events and spans.
 
-> **Why:** `tracing` covers structured events, spans and async context; `log` is simpler and universal.
+> **Why:** `tracing` covers structured events, spans and async context; `log`
+> is simpler and universal.
 
-### Who configures the subscriber?
+### Who configures the subscriber
 
 - Libraries only emit events; only binaries install a subscriber or logger.
 
-### Level semantics?
+### Level semantics
+- `error`: operation failed and nobody above handles it.
+- `warn`: degraded but continuing.
+- `info`: lifecycle events.
+- `debug`: developer diagnostics.
+- `trace`: very verbose, per-item detail.
 
-- `error`: operation failed and nobody above handles it. `warn`: degraded but continuing. `info`: lifecycle events. `debug`: developer diagnostics. `trace`: very verbose, per-item detail.
+### Structured fields or interpolated messages
 
-### Structured fields or interpolated messages?
-
-- Context goes into structured fields, not into the message string; the message is a short constant phrase.
+- Context goes into structured fields, not into the message string. The message
+  is a short constant phrase.
 
 ```rust
 tracing::info!(user_id = %id, attempt, "login failed");   // structured
 tracing::info!("login failed for {id} on attempt {attempt}"); // avoid
 ```
 
-### Log message style?
+### Log message style
 
 - Messages are short, lowercase, with no trailing period.
 
-### Spans and `#[instrument]`?
+### Spans and `#[instrument]`
 
-- `#[instrument]` on public async entry points and I/O boundaries; large or sensitive arguments are listed in `skip`.
+- `#[instrument]` on public async entry points and I/O boundaries. Large or
+  sensitive arguments are listed in `skip`.
 
 ```rust
 #[tracing::instrument(skip(self, payload), err)]
 async fn handle(&self, payload: Bytes) -> Result<()> { /* ... */ }
 ```
 
-### Logging versus returning errors?
+### Secrets in logs
 
-- An error is either returned or logged, never both; the layer that finally handles it logs it once.
-
-### Secrets in logs?
-
-- Secrets and personal data are never logged; types holding them implement a redacting `Debug`.
+- Secrets and personal data are never logged. Types holding them implement a
+  redacting `Debug`.
 
 ```rust
 impl fmt::Debug for ApiKey {
-    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result { f.write_str("ApiKey(***)") }
+    fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
+        f.write_str("ApiKey(***)")
+    }
 }
 ```
 
+---
+
 ## 15. Serde
 
-### Serde behind a feature?
+### Serde behind a feature
 
 - `serde` is an optional feature; derives are applied with `cfg_attr(feature = "serde", derive(...))`.
 
@@ -748,93 +749,28 @@ impl fmt::Debug for ApiKey {
 pub struct Config { /* ... */ }
 ```
 
-### Naming on the wire?
+### Naming on the wire
 
-- Every serialized type declares `#[serde(rename_all = "...")]` explicitly; no per-field `rename` except for legacy names.
+- Every serialized type declares `#[serde(rename_all = "...")]` explicitly. No
+  per-field `rename` except for legacy names.
 
 ```rust
 #[serde(rename_all = "snake_case")]
 ```
 
-### New fields and compatibility?
-
-- A field added to an existing serialized type is optional and carries `#[serde(default)]`, so older payloads keep deserializing.
-
-```rust
-#[serde(default)]
-pub max_retries: u32,
-```
-
-### Unknown fields?
-
-- `#[serde(deny_unknown_fields)]` on configuration files to catch typos; never on wire or storage types, to stay forward-compatible.
-
-### Enum representation?
-
-- Enums use an explicit tag (`tag = "type"`); `#[serde(untagged)]` is avoided because errors become opaque.
-
-```rust
-#[serde(tag = "type", rename_all = "snake_case")]
-pub enum Event { Put { key: String }, Delete { key: String } }
-```
-
-### Validation while deserializing?
-
-- Types with invariants deserialize through `#[serde(try_from = "Raw")]`, so an invalid value can never be constructed.
-
-```rust
-#[derive(Deserialize)]
-#[serde(try_from = "RawPort")]
-pub struct Port(u16);
-```
-
-### `Option` and defaults on output?
+### `Option` and defaults on output
 
 - Optional fields use `#[serde(skip_serializing_if = "Option::is_none")]`.
 
-## 16. Ownership, concurrency, performance
+---
 
-### Tolerance for `clone()`?
+## 16. Tests
 
-- `clone()` is tolerated, with a comment when it is costly but intended.
+### Test layout
 
-### `Arc<Mutex<_>>`?
+- Unit tests in the file’s `#[cfg(test)] mod tests`. Integration tests in
+  `tests/`.
 
-- Prefer channels and actors; `Arc<Mutex<_>>` as a last resort.
-
-### `std::sync` or `parking_lot`?
-
-- `std::sync` (poisoning is handled, no dependency).
-
-### `Send + Sync + 'static` on public types?
-
-- Bounds are required only where needed; a compile test checks `Send`/`Sync` of public types.
-
-> **Why:** Requiring these by default limits usage (references, `Rc`); not offering them blocks multithreaded use.
-
-### `#[inline]`?
-
-- `#[inline]` only on small functions called from other crates; the rest is left to the compiler.
-
-### Locks and `.await`?
-
-- No `std::sync::Mutex` held across an `.await`; cancellation safety is documented for `select!`.
-
-```rust
-let guard = self.state.lock().unwrap();
-do_io().await;           // avoid: guard held across an await
-```
-
-### Iterators or `for` loops?
-
-- Iterator chains by default, at most 4 adapters; `for` when there are side effects.
-
-## 17. Tests
-
-### Test layout?
-
-- Unit tests in the file’s `#[cfg(test)] mod tests`; integration tests in `tests/`.
-
-### Test naming?
+### Test naming
 
 - `parses_valid_header`, no `test_` prefix.
