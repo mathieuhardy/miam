@@ -1,10 +1,10 @@
 [package]
 name = "miam-core"
-version = "0.0.1"
-description = "TODO"
-keywords = ["TODO"]
-categories = ["TODO"]
+version.workspace = true
+rust-version.workspace = true
 edition.workspace = true
 license.workspace = true
 repository.workspace = true
-rust-version.workspace = true
+description = "TODO"
+keywords = ["TODO"]
+categories = ["TODO"]
