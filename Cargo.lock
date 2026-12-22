@@ -3,5 +3,12 @@
 version = 4
 
 [[package]]
+name = "miam"
+version = "0.0.1"
+dependencies = [
+ "miam-core",
+]
+
+[[package]]
 name = "miam-core"
 version = "0.0.1"

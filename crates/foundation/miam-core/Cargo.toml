@@ -8,3 +8,4 @@ repository.workspace = true
 description = "TODO"
 keywords = ["TODO"]
 categories = ["TODO"]
+publish.workspace = true

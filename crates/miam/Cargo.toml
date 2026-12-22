@@ -1,0 +1,14 @@
+[package]
+name = "miam"
+version.workspace = true
+rust-version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+description = "Façade crate for miam IAM library"
+keywords = ["TODO"]
+categories = ["TODO"]
+publish.workspace = true
+
+[dependencies]
+miam-core.workspace = true
