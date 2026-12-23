@@ -4,6 +4,10 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    # Wait a week before proposing a new release: leaves time for a
+    # compromised or broken release to be yanked (zizmor: dependabot-cooldown).
+    cooldown:
+      default-days: 7
     # Conventional Commits, required by committed.toml: `build(deps): bump …`.
     commit-message:
       prefix: build
@@ -11,11 +15,19 @@ updates:
     groups:
       cargo-minor-patch:
         update-types: [minor, patch]
+  # Actions are pinned by SHA with a `# vX.Y.Z` comment: Dependabot updates
+  # both. `dtolnay/rust-toolchain` is pinned on its `master` branch and is not
+  # updated automatically.
   - package-ecosystem: github-actions
     directory: /
     schedule:
       interval: weekly
+    cooldown:
+      default-days: 7
     # `ci(deps): bump …`
     commit-message:
       prefix: ci
       include: scope
+    groups:
+      github-actions:
+        patterns: ["*"]
