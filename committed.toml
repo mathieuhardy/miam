@@ -1,0 +1,27 @@
+# Commit message lint, run in CI by .github/workflows/committed.yml.
+# Reference: https://github.com/crate-ci/committed/blob/master/docs/reference.md
+#
+# release-plz computes versions and CHANGELOG.md from Conventional Commits
+# (see docs/RELEASE.md), so every commit merged on main must follow them.
+
+style = "conventional"
+
+# Conventional Commits types. `build`, `ci` and `revert` are not in
+# committed's default list; `tests` is kept for consistency with the history.
+allowed_types = [
+    "build",
+    "chore",
+    "ci",
+    "docs",
+    "feat",
+    "fix",
+    "perf",
+    "refactor",
+    "revert",
+    "style",
+    "test",
+    "tests",
+]
+
+# Lowercase descriptions: `feat: add x`, not `feat: Add x`.
+subject_capitalized = false

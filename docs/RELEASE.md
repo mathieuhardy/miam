@@ -141,7 +141,13 @@ token)"`.
 
 Nothing special to do, except writing **Conventional Commit** messages
 (`feat: …`, `fix: …`, `feat!: …`, `docs: …`, …): they decide the version
-bump and the changelog section. Only commits that touch files packaged in a
+bump and the changelog section. The *Commits* workflow checks every commit
+of a PR with [committed](https://github.com/crate-ci/committed) (allowed
+types and rules: `committed.toml`). To check your branch before pushing:
+
+```bash
+committed main..HEAD --no-merge-commit
+``` Only commits that touch files packaged in a
 crate (`cargo package --list`) count; commits touching only `legacy/`,
 `docs/` or `.github/` do not trigger a release.
 

@@ -1,0 +1,29 @@
+# Checks that every commit of a PR follows Conventional Commits
+# (configuration: committed.toml). release-plz relies on them to compute the
+# next version and CHANGELOG.md.
+
+name: Commits
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  committed:
+    name: conventional commits
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          # On `pull_request`, HEAD is the merge of the PR into its base: the
+          # action checks HEAD~..HEAD^2, i.e. the PR commits only.
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: crate-ci/committed@02af07ed1d11ad69a96ab75f08c9831a4e2c00da # v1.1.12
