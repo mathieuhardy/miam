@@ -1,0 +1,86 @@
+# release-plz configuration.
+#
+# Full process and rationale: docs/RELEASE.md
+# Reference: https://release-plz.dev/docs/config
+#
+# Package-level settings (version, `publish`, metadata) live in the crates'
+# `Cargo.toml` files. This file only holds what is specific to the release flow.
+
+[workspace]
+# --- Git-only mode (pre-1.0) ---
+# Versions are computed from git tags instead of crates.io, and nothing is
+# published. Every crate takes part in the release, even with
+# `publish = false` in its Cargo.toml.
+#
+# To enable crates.io publishing (from 1.0.0), see docs/RELEASE.md
+# "Enabling crates.io publishing": remove this line and set `publish = true`
+# in `[workspace.package]` of the root Cargo.toml.
+#
+# Do NOT set `publish` here: it is driven by Cargo.toml (and `publish = true`
+# together with `git_only = true` is rejected by release-plz).
+git_only = true
+
+# Only release when the commit pushed on main comes from a release PR
+# (branch `release-plz-*`). Regular merges never create tags.
+release_always = false
+
+# One root CHANGELOG.md, written by the `miam` package only (see below).
+changelog_update = false
+
+# One tag and one GitHub release per version: `v<version>`, created by the
+# `miam` façade only (see below). Every crate inherits the root version, so
+# they all look up their previous version through that same `v<version>` tag
+# (git-only mode searches tags matching `git_tag_name`), without having a tag
+# of their own.
+git_tag_name = "v{{ version }}"
+git_tag_enable = false
+git_release_enable = false
+
+# Do not run `cargo update` on dependencies in the release PR (Dependabot
+# handles that). Local workspace crates are still updated in Cargo.lock.
+dependencies_update = false
+
+pr_labels = ["release"]
+
+# --- Façade crate: drives the project version, tag, release and changelog ---
+[[package]]
+name = "miam"
+changelog_update = true
+changelog_path = "./CHANGELOG.md"
+# Commits touching these crates are listed in the root CHANGELOG.md too.
+# Keep this list in sync with the workspace members.
+changelog_include = ["miam-core"]
+git_tag_enable = true
+git_release_enable = true
+git_release_name = "v{{ version }}"
+
+# Other crates use the workspace defaults: no tag, no GitHub release, no
+# changelog of their own. Their version is inherited from `[workspace.package]`,
+# so it always equals the `miam` version.
+
+[changelog]
+header = """# Changelog
+
+All notable changes to this project will be documented in this file.
+
+The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
+and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
+
+## [Unreleased]
+"""
+
+commit_parsers = [
+  { message = "^chore: release", skip = true },
+  { message = "^Merge (pull request|branch)", skip = true },
+  { message = "^feat", group = "Added" },
+  { message = "^fix", group = "Fixed" },
+  { message = "^perf", group = "Performance" },
+  { message = "^refactor", group = "Changed" },
+  { message = "^revert", group = "Reverted" },
+  { message = "^doc", group = "Documentation" },
+  { message = "^(security|sec)", group = "Security" },
+  { message = "^deprecated", group = "Deprecated" },
+  { message = "^(test|tests)", group = "Tests" },
+  { message = "^(build|ci|chore|style)", group = "Other" },
+  { message = "^.*", group = "Other" },
+]

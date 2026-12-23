@@ -13,11 +13,8 @@
 
 ## Publishing
 
-Everything to be done.
-
-## Changelog
-
-Everything to be done.
+Release flow in place (git-only until 1.0.0). To enable crates.io
+publishing, follow [RELEASE.md](RELEASE.md#7-enabling-cratesio-publishing).
 
 ## Contributing
 

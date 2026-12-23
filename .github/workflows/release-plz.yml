@@ -1,0 +1,66 @@
+# Based on https://release-plz.dev/docs/github/quickstart
+# Process and setup: docs/RELEASE.md
+#
+# Differences with the quickstart:
+# - `if: github.repository_owner == ...` so the jobs do not run in forks;
+# - `RELEASE_PLZ_TOKEN` (PAT) instead of `GITHUB_TOKEN`, so that CI runs on the
+#   release PR (see https://release-plz.dev/docs/github/token).
+
+name: Release-plz
+
+on:
+  push:
+    branches:
+      - main
+
+jobs:
+  # Release unpublished packages: tags + GitHub release (+ crates.io publish
+  # once `git_only` is removed from release-plz.toml).
+  release-plz-release:
+    name: Release-plz release
+    if: ${{ github.repository_owner == 'mathieuhardy' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: read
+      # Uncomment for crates.io trusted publishing (see docs/RELEASE.md).
+      # id-token: write
+    steps:
+      - &checkout
+        name: Checkout repository
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - &install-rust
+        name: Install Rust toolchain
+        uses: dtolnay/rust-toolchain@stable
+      - name: Run release-plz
+        uses: release-plz/action@v0.5
+        with:
+          command: release
+        env:
+          GITHUB_TOKEN: ${{ secrets.RELEASE_PLZ_TOKEN }}
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
+
+  # Create a PR with the new versions and changelog, preparing the next release.
+  release-plz-pr:
+    name: Release-plz PR
+    if: ${{ github.repository_owner == 'mathieuhardy' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    concurrency:
+      group: release-plz-${{ github.ref }}
+      cancel-in-progress: false
+    steps:
+      - *checkout
+      - *install-rust
+      - name: Run release-plz
+        uses: release-plz/action@v0.5
+        with:
+          command: release-pr
+        env:
+          GITHUB_TOKEN: ${{ secrets.RELEASE_PLZ_TOKEN }}
+          CARGO_REGISTRY_TOKEN: ${{ secrets.CARGO_REGISTRY_TOKEN }}
