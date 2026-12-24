@@ -12,3 +12,6 @@ publish.workspace = true
 
 [dependencies]
 miam-core.workspace = true
+
+[lints]
+workspace = true

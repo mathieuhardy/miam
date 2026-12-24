@@ -9,3 +9,9 @@ description = "TODO"
 keywords = ["TODO"]
 categories = ["TODO"]
 publish.workspace = true
+
+[dependencies]
+thiserror.workspace = true
+
+[lints]
+workspace = true
