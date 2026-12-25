@@ -2,7 +2,7 @@
 
 [![Crates.io](https://img.shields.io/crates/v/miam.svg)](https://crates.io/crates/miam)
 [![Docs.rs](https://img.shields.io/docsrs/miam)](https://docs.rs/miam)
-[![MSRV](https://img.shields.io/badge/MSRV-1.94-blue.svg)](#minimum-supported-rust-version)
+[![MSRV](https://img.shields.io/badge/MSRV-1.98-blue.svg)](#minimum-supported-rust-version)
 [![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-green.svg)](https://github.com/mathieuhardy/miam/blob/main/LICENSE)
 
 [![CI](https://github.com/mathieuhardy/miam/actions/workflows/ci.yml/badge.svg)](https://github.com/user/repo/actions)
@@ -53,7 +53,7 @@ miam = "0.1"
 
 ## Minimum Supported Rust Version
 
-Rust **1.94** or later. Raising the MSRV is treated as a minor-version change.
+Rust **1.98** or later. Raising the MSRV is treated as a minor-version change.
 
 ## Stability and versioning
 

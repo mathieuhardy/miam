@@ -13,5 +13,11 @@ publish.workspace = true
 [dependencies]
 thiserror.workspace = true
 
+uuid = { workspace = true, optional = true }
+
 [lints]
 workspace = true
+
+[features]
+default = []
+uuid = ["dep:uuid"]

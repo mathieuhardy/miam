@@ -9,4 +9,5 @@ mod id;
 mod tenant;
 
 pub use error::IdError;
+pub use id::{IdCodec, IdRepr};
 pub use tenant::TenantId;
