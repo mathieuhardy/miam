@@ -392,63 +392,104 @@ mod tests {
     }
 
     #[test]
-    fn id_repr_basic_implementations() {
+    fn id_repr_i8_u8() {
         assert!(matches!(DefaultDocId::new(-1i8), Err(IdError::Signed)));
         assert!(DefaultDocId::new(0u8).is_ok());
         assert!(DefaultDocId::new(1u8).is_ok());
+    }
 
+    #[test]
+    fn id_repr_i16_u16() {
         assert!(matches!(DefaultDocId::new(-1i16), Err(IdError::Signed)));
         assert!(DefaultDocId::new(0u16).is_ok());
         assert!(DefaultDocId::new(1u16).is_ok());
+    }
 
+    #[test]
+    fn id_repr_i32_u32() {
         assert!(matches!(DefaultDocId::new(-1i32), Err(IdError::Signed)));
         assert!(DefaultDocId::new(0u32).is_ok());
         assert!(DefaultDocId::new(1u32).is_ok());
+    }
 
+    #[test]
+    fn id_repr_i64_u64() {
         assert!(matches!(DefaultDocId::new(-1i64), Err(IdError::Signed)));
         assert!(DefaultDocId::new(0u64).is_ok());
         assert!(DefaultDocId::new(1u64).is_ok());
+    }
 
+    #[test]
+    fn id_repr_i128_u128() {
         assert!(matches!(DefaultDocId::new(-1i128), Err(IdError::Signed)));
         assert!(DefaultDocId::new(0u128).is_ok());
         assert!(DefaultDocId::new(1u128).is_ok());
+    }
 
+    #[test]
+    fn id_repr_isize_usize() {
         assert!(matches!(DefaultDocId::new(-1isize), Err(IdError::Signed)));
         assert!(DefaultDocId::new(0usize).is_ok());
         assert!(DefaultDocId::new(1usize).is_ok());
+    }
 
+    #[test]
+    fn id_repr_bool() {
         assert!(matches!(
             DefaultDocId::new(false),
             Err(IdError::BooleanForbidden)
         ));
+    }
+
+    #[test]
+    fn id_repr_string() {
+        assert!(DefaultDocId::new("control".to_string()).is_ok());
 
         assert!(matches!(
             DefaultDocId::new(String::new()),
             Err(IdError::Empty)
         ));
+
         assert!(matches!(
             DefaultDocId::new('a'.to_string().repeat(256)),
             Err(IdError::TooLong)
         ));
+
         assert!(matches!(
             DefaultDocId::new("co\ntrol".to_string()),
             Err(IdError::ControlChar)
         ));
+    }
 
+    #[test]
+    fn id_repr_char() {
         assert!(matches!(
             DefaultDocId::new('a'),
             Err(IdError::CharForbidden)
         ));
+    }
 
+    #[test]
+    fn id_repr_array() {
         assert!(
             DefaultDocId::new([
                 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8, 0u8
             ])
             .is_ok()
         );
+    }
 
-        #[cfg(feature = "uuid")]
+    #[cfg(feature = "uuid")]
+    #[test]
+    fn id_repr_uuid() {
         {
+            assert!(
+                DefaultDocId::new(uuid::Uuid::from_u128(
+                    0xa1a2a3a4b1b2c1c2d1d2d3d4d5d6d7d8u128
+                ))
+                .is_ok()
+            );
+
             assert!(matches!(
                 DefaultDocId::new(uuid::Uuid::nil()),
                 Err(IdError::InvalidUuid)
@@ -458,119 +499,205 @@ mod tests {
                 DefaultDocId::new(uuid::Uuid::max()),
                 Err(IdError::InvalidUuid)
             ));
-
-            assert!(
-                DefaultDocId::new(uuid::Uuid::from_u128(
-                    0xa1a2a3a4b1b2c1c2d1d2d3d4d5d6d7d8u128
-                ))
-                .is_ok()
-            );
         }
     }
 
     #[test]
-    fn id_codec_basic_implementations() {
+    fn id_codec_u8() {
         assert_eq!(255u8.encode(), "255".to_string());
+
         assert!(matches!(<u8 as IdCodec>::decode("255"), Ok(255u8)));
+
         assert!(matches!(
-            <u8 as IdCodec>::decode("0255"),
-            Err(IdError::Decode)
-        ));
-        assert!(matches!(
-            <u8 as IdCodec>::decode(" 255"),
+            <u8 as IdCodec>::decode("042"),
             Err(IdError::Decode)
         ));
 
+        assert!(matches!(
+            <u8 as IdCodec>::decode(" 42"),
+            Err(IdError::Decode)
+        ));
+    }
+
+    #[test]
+    fn id_codec_u16() {
         assert_eq!(65535u16.encode(), "65535".to_string());
+
         assert!(matches!(<u16 as IdCodec>::decode("65535"), Ok(65535u16)));
+
         assert!(matches!(
-            <u16 as IdCodec>::decode("065535"),
+            <u16 as IdCodec>::decode("042"),
             Err(IdError::Decode)
         ));
 
+        assert!(matches!(
+            <u16 as IdCodec>::decode(" 42"),
+            Err(IdError::Decode)
+        ));
+    }
+
+    #[test]
+    fn id_codec_u32() {
         assert_eq!(4_294_967_295u32.encode(), "4294967295".to_string());
+
         assert!(matches!(
             <u32 as IdCodec>::decode("4294967295"),
             Ok(4_294_967_295u32)
         ));
+
         assert!(matches!(
-            <u32 as IdCodec>::decode("04294967295"),
+            <u32 as IdCodec>::decode("042"),
             Err(IdError::Decode)
         ));
 
+        assert!(matches!(
+            <u32 as IdCodec>::decode(" 42"),
+            Err(IdError::Decode)
+        ));
+    }
+
+    #[test]
+    fn id_codec_u64() {
         assert_eq!(
             18_446_744_073_709_551_615u64.encode(),
             "18446744073709551615".to_string()
         );
+
         assert!(matches!(
             <u64 as IdCodec>::decode("18446744073709551615"),
             Ok(18_446_744_073_709_551_615u64)
         ));
+
         assert!(matches!(
-            <u64 as IdCodec>::decode("007"),
+            <u64 as IdCodec>::decode("042"),
             Err(IdError::Decode)
         ));
 
+        assert!(matches!(
+            <u64 as IdCodec>::decode(" 42"),
+            Err(IdError::Decode)
+        ));
+    }
+
+    #[test]
+    fn id_codec_u128() {
         assert_eq!(
             340_282_366_920_938_463_463_374_607_431_768_211_455u128.encode(),
             "340282366920938463463374607431768211455".to_string()
         );
+
         assert!(matches!(
             <u128 as IdCodec>::decode("340282366920938463463374607431768211455"),
             Ok(340_282_366_920_938_463_463_374_607_431_768_211_455u128)
         ));
+
         assert!(matches!(
-            <u128 as IdCodec>::decode("0340282366920938463463374607431768211455"),
+            <u128 as IdCodec>::decode("042"),
             Err(IdError::Decode)
         ));
 
+        assert!(matches!(
+            <u128 as IdCodec>::decode(" 42"),
+            Err(IdError::Decode)
+        ));
+    }
+
+    #[test]
+    fn id_codec_usize() {
         assert_eq!(1usize.encode(), "1".to_string());
+
         assert!(matches!(<usize as IdCodec>::decode("1"), Ok(1usize)));
+
         assert!(matches!(
-            <usize as IdCodec>::decode("01"),
+            <usize as IdCodec>::decode("042"),
             Err(IdError::Decode)
         ));
 
+        assert!(matches!(
+            <usize as IdCodec>::decode(" 42"),
+            Err(IdError::Decode)
+        ));
+    }
+
+    #[test]
+    fn id_codec_string() {
         let s = "Hello World".to_string();
+
         assert_eq!(s.encode(), s);
+
         assert!(matches!(<String as IdCodec>::decode(&s), Ok(ref v) if v == &s));
 
+        assert!(matches!(
+            <String as IdCodec>::decode(""),
+            Err(IdError::Empty)
+        ));
+
+        assert!(matches!(
+            <String as IdCodec>::decode(&'a'.to_string().repeat(256)),
+            Err(IdError::TooLong)
+        ));
+
+        assert!(matches!(
+            <String as IdCodec>::decode("co\ntrol"),
+            Err(IdError::ControlChar)
+        ));
+    }
+
+    #[test]
+    fn id_codec_array() {
         let bytes: [u8; 16] = [0x72, 0x75, 0x73, 0x74, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
+
         assert_eq!(bytes.encode(), "72757374000000000000000000000000");
+
         assert!(matches!(
             <[u8; 16] as IdCodec>::decode("72757374000000000000000000000000"),
             Ok(b) if b == bytes
         ));
+
         assert!(matches!(
             <[u8; 16] as IdCodec>::decode("7275737400000000000000000000000"),
             Err(IdError::Decode)
         ));
+
         assert!(matches!(
             <[u8; 16] as IdCodec>::decode("727573740000000000000000000000000"),
             Err(IdError::Decode)
         ));
+
         assert!(matches!(
             <[u8; 16] as IdCodec>::decode("7275737400000000000000000000000G"),
             Err(IdError::Decode)
         ));
+
         assert!(matches!(
             <[u8; 16] as IdCodec>::decode("72757374000000000000000000000000FF"),
             Err(IdError::Decode)
         ));
+    }
 
-        #[cfg(feature = "uuid")]
-        {
-            let id = uuid::Uuid::from_u128(0xa1a2a3a4b1b2c1c2d1d2d3d4d5d6d7d8u128);
+    #[cfg(feature = "uuid")]
+    #[test]
+    fn id_codec_uuid() {
+        let id = uuid::Uuid::from_u128(0xa1a2a3a4b1b2c1c2d1d2d3d4d5d6d7d8u128);
 
-            assert_eq!(
-                id.encode(),
-                "a1a2a3a4-b1b2-c1c2-d1d2-d3d4d5d6d7d8".to_string()
-            );
+        assert_eq!(
+            id.encode(),
+            "a1a2a3a4-b1b2-c1c2-d1d2-d3d4d5d6d7d8".to_string()
+        );
 
-            assert!(matches!(
-                <uuid::Uuid as IdCodec>::decode("a1a2a3a4-b1b2-c1c2-d1d2-d3d4d5d6d7d8"),
-                Ok(ref v) if v == &id
-            ));
-        }
+        assert!(matches!(
+            <uuid::Uuid as IdCodec>::decode("a1a2a3a4-b1b2-c1c2-d1d2-d3d4d5d6d7d8"),
+            Ok(ref v) if v == &id
+        ));
+
+        assert!(matches!(
+            <uuid::Uuid as IdCodec>::decode("00000000-0000-0000-0000-000000000000"),
+            Err(IdError::InvalidUuid)
+        ));
+
+        assert!(matches!(
+            <uuid::Uuid as IdCodec>::decode("ffffffff-ffff-ffff-ffff-ffffffffffff"),
+            Err(IdError::InvalidUuid)
+        ));
     }
 }
