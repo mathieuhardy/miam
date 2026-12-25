@@ -6,8 +6,10 @@
 
 mod error;
 mod id;
+mod subject;
 mod tenant;
 
 pub use error::IdError;
 pub use id::{IdCodec, IdRepr};
+pub use subject::SubjectId;
 pub use tenant::TenantId;
