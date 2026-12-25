@@ -352,6 +352,22 @@ impl IdCodec for [u8; 16] {
     }
 }
 
+/// Fixes the inner representation of every identifier used by the application.
+///
+/// Aggregates such as [`Session`] or [`ResourceRef`] hold several identifiers.
+/// Making each one a separate type parameter produces unreadable signatures.
+/// `IdFamily` collapses them into one making things easier to use.
+pub trait IdFamily: Clone + Debug + Eq + Hash + Send + Sync + 'static {
+    /// Identifier of a tenant (global scoping).
+    type Tenant: IdRepr;
+
+    /// Identifier of a subject (a user for example).
+    type Subject: IdRepr;
+
+    /// Identifier of a resource (a resource that can be accessed).
+    type Resource: IdRepr;
+}
+
 #[cfg(feature = "uuid")]
 impl IdCodec for uuid::Uuid {
     fn encode(&self) -> String {
