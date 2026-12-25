@@ -10,6 +10,6 @@ mod subject;
 mod tenant;
 
 pub use error::IdError;
-pub use id::{IdCodec, IdFamily, IdRepr};
+pub use id::{IdCodec, IdFamily, IdRepr, StringIds};
 pub use subject::SubjectId;
 pub use tenant::TenantId;

@@ -354,7 +354,6 @@ impl IdCodec for [u8; 16] {
 
 /// Fixes the inner representation of every identifier used by the application.
 ///
-/// Aggregates such as [`Session`] or [`ResourceRef`] hold several identifiers.
 /// Making each one a separate type parameter produces unreadable signatures.
 /// `IdFamily` collapses them into one making things easier to use.
 pub trait IdFamily: Clone + Debug + Eq + Hash + Send + Sync + 'static {
@@ -366,6 +365,18 @@ pub trait IdFamily: Clone + Debug + Eq + Hash + Send + Sync + 'static {
 
     /// Identifier of a resource (a resource that can be accessed).
     type Resource: IdRepr;
+}
+
+/// String only implementation of the trait [`IdFamily`].
+/// It can be used as a default implementation if you don't need your own.
+/// It's also used for testing purpose inside this repository.
+#[derive(Clone, Debug, Eq, Hash, PartialEq)]
+pub struct StringIds;
+
+impl IdFamily for StringIds {
+    type Tenant = String;
+    type Subject = String;
+    type Resource = String;
 }
 
 #[cfg(feature = "uuid")]
