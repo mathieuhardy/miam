@@ -4,14 +4,14 @@ version = 4
 
 [[package]]
 name = "miam"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "miam-core",
 ]
 
 [[package]]
 name = "miam-core"
-version = "0.0.1"
+version = "0.0.2"
 dependencies = [
  "thiserror",
  "uuid",
