@@ -10,6 +10,7 @@ mod id;
 mod resource;
 mod subject;
 mod tenant;
+mod time;
 
 pub use action::Action;
 pub use error::IdError;
@@ -17,3 +18,4 @@ pub use id::{IdCodec, IdFamily, IdRepr, StringIds};
 pub use resource::ResourceType;
 pub use subject::SubjectId;
 pub use tenant::TenantId;
+pub use time::{Clock, FixedClock, UnixTimestamp, ValidityPeriod};

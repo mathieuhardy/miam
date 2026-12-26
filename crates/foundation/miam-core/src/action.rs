@@ -1,4 +1,4 @@
-//! Actions related structures and types.
+//! Actions related structures.
 
 use std::fmt::Debug;
 use std::hash::Hash;

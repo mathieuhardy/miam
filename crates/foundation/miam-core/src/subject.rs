@@ -1,4 +1,4 @@
-//! Subject related structures and types.
+//! Subject related structures.
 
 crate::define_id!(
     /// Identifier of a subject.
