@@ -4,7 +4,7 @@
 use std::fmt::Debug;
 use std::hash::Hash;
 
-use crate::IdError;
+use crate::{Action, IdError, ResourceType};
 
 /// Declares a generic identifier newtype `pub struct XId<T>(T)`.
 ///
@@ -367,10 +367,10 @@ pub trait IdFamily: Clone + Debug + Eq + Hash + Send + Sync + 'static {
     type Resource: IdRepr;
 
     /// Action that can be made on a resource.
-    type Action: Clone + Debug + Eq + Hash + Send + Sync + 'static;
+    type Action: Action;
 
     /// Type of the resource, used with `Resource` to fully identify a resource.
-    type ResourceType: Clone + Debug + Eq + Hash + Send + Sync + 'static;
+    type ResourceType: ResourceType;
 }
 
 /// String only implementation of the trait [`IdFamily`].
