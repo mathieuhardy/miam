@@ -1,4 +1,4 @@
-//! Resources related structures and types.
+//! Resources related structures.
 
 use std::fmt::Debug;
 use std::hash::Hash;
