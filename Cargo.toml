@@ -3,7 +3,8 @@ resolver = "3"
 members = [
     "crates/miam",
 
-    "crates/foundation/miam-core"
+    "crates/foundation/miam-core",
+    "crates/security/miam-audit"
 ]
 
 [workspace.package]
@@ -29,4 +30,5 @@ panic = "deny"
 thiserror = { version = "2.0.24", default-features = false }
 uuid = { version = "1.30.0", default-features = false }
 
+miam-audit = { path = "crates/security/miam-audit" }
 miam-core = { path = "crates/foundation/miam-core" }

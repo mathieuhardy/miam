@@ -84,7 +84,7 @@ mod tests {
     #[test]
     fn build_subjects() {
         let tenant_id = TenantId::new("scope-tests-user".to_string()).expect("valid tenant ID");
-        let subject_id = SubjectId::new("user-1".to_string()).expect("valid tenant ID");
+        let subject_id = SubjectId::new("user-1".to_string()).expect("valid subject ID");
 
         let s = SubjectRef::<StringIds>::new_user(tenant_id.clone(), subject_id.clone());
         assert_eq!(s.tenant, tenant_id.clone());

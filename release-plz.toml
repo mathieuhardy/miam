@@ -49,7 +49,10 @@ changelog_update = true
 changelog_path = "./CHANGELOG.md"
 # Commits touching these crates are listed in the root CHANGELOG.md too.
 # Keep this list in sync with the workspace members.
-changelog_include = ["miam-core"]
+changelog_include = [
+    "miam-audit",
+    "miam-core"
+]
 git_tag_enable = true
 git_release_enable = true
 git_release_name = "v{{ version }}"

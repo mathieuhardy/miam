@@ -63,6 +63,12 @@ impl FixedClock {
     }
 }
 
+impl Default for FixedClock {
+    fn default() -> Self {
+        Self::from_secs(0)
+    }
+}
+
 impl Clock for FixedClock {
     fn now(&self) -> UnixTimestamp {
         UnixTimestamp(self.0.load(Ordering::SeqCst))
