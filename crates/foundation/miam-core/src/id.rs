@@ -4,7 +4,43 @@
 use std::fmt::Debug;
 use std::hash::Hash;
 
-use crate::{Action, IdError, ResourceType};
+use crate::{Action, ResourceType};
+
+/// List of possible errors related to identifiers.
+#[derive(Debug, thiserror::Error)]
+pub enum IdError {
+    /// The bool identifier is forbidden.
+    #[error("bool identifier is forbidden")]
+    BooleanForbidden,
+
+    /// The char identifier is forbidden.
+    #[error("char identifier is forbidden")]
+    CharForbidden,
+
+    /// The identifier contains control characters.
+    #[error("control characters found in identifier")]
+    ControlChar,
+
+    /// The identifier cannot be decoded.
+    #[error("cannot decode identifier")]
+    Decode,
+
+    /// The identifier is empty (valid for types like String for example).
+    #[error("identifier is empty")]
+    Empty,
+
+    /// The UUID identifier is invalid.
+    #[error("invalid UUID identifier")]
+    InvalidUuid,
+
+    /// The identifier is not allowed to be signed.
+    #[error("identifier cannot be signed")]
+    Signed,
+
+    /// The identifier is too long.
+    #[error("identifier too long")]
+    TooLong,
+}
 
 /// Declares a generic identifier newtype `pub struct XId<T>(T)`.
 ///
@@ -75,7 +111,7 @@ macro_rules! define_id {
     };
 }
 
-/// Inner representation of an identifier that also carries the validation rule.
+/// Inner reprRevisionesentation of an identifier that also carries the validation rule.
 /// This trait is aimed to be applied on types used in all identifiers used in this repository and
 /// created using the macro `define_id`.
 pub trait IdRepr: Clone + Debug + Eq + Hash + Send + Sync + 'static {
