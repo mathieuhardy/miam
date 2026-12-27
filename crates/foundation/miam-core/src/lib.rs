@@ -21,6 +21,6 @@ pub use action::Action;
 pub use id::{IdCodec, IdError, IdFamily, IdRepr, StringIds};
 pub use resource::ResourceType;
 pub use store::{Revision, StoreError, Versioned, WriteCondition};
-pub use subject::SubjectId;
+pub use subject::{SubjectId, SubjectKind, SubjectRef};
 pub use tenant::TenantId;
 pub use time::{Clock, FixedClock, UnixTimestamp, ValidityPeriod};
