@@ -4,24 +4,23 @@
 //! - **action**: actions that can be made on resources.
 //! - **id**: generic identifiers, declared with [`define_id!`].
 //! - **resource**: a resource that we want access to.
+//! - **store**: versioning of a record and other store related structures.
 //! - **subjet**: who's trying to perform an action on a resource.
 //! - **tenant**: everything related to tenants.
 //! - **time**: clock/time management.
-//! - **version**: versioning of a record.
 
 mod action;
-mod error;
 mod id;
 mod resource;
+mod store;
 mod subject;
 mod tenant;
 mod time;
-mod version;
 
 pub use action::Action;
-pub use error::IdError;
-pub use id::{IdCodec, IdFamily, IdRepr, StringIds};
+pub use id::{IdCodec, IdError, IdFamily, IdRepr, StringIds};
 pub use resource::ResourceType;
+pub use store::{Revision, StoreError, Versioned, WriteCondition};
 pub use subject::SubjectId;
 pub use tenant::TenantId;
 pub use time::{Clock, FixedClock, UnixTimestamp, ValidityPeriod};
