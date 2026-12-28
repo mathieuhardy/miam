@@ -27,5 +27,3 @@ where
     /// [`SinkError`] in case of failure.
     fn record(&self, event: &AuditEvent<I>) -> impl Future<Output = Result<(), SinkError>> + Send;
 }
-
-// TODO: crates/testing/miam-testkit (ou crates/support/), à côté de foundation/, security/, adapters/.

@@ -1,0 +1,18 @@
+[package]
+name = "miam-testkit"
+version.workspace = true
+rust-version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+repository.workspace = true
+description = "TODO"
+keywords = ["TODO"]
+categories = ["TODO"]
+publish.workspace = true
+
+[dependencies]
+miam-audit.workspace = true
+miam-core.workspace = true
+
+[lints]
+workspace = true

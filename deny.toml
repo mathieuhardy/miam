@@ -41,6 +41,13 @@ license-files = [
     { path = "../../../LICENSE", hash = 0x0f104187 },
 ]
 
+[[licenses.clarify]]
+crate = "miam-testkit"
+expression = "LicenseRef-MITNC-1.0"
+license-files = [
+    { path = "../../../LICENSE", hash = 0x0f104187 },
+]
+
 [bans]
 multiple-versions = "warn"
 wildcards = "deny"

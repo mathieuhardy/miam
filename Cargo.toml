@@ -4,7 +4,8 @@ members = [
     "crates/miam",
 
     "crates/foundation/miam-core",
-    "crates/security/miam-audit"
+    "crates/security/miam-audit",
+    "crates/testing/miam-testkit",
 ]
 
 [workspace.package]
@@ -32,3 +33,4 @@ uuid = { version = "1.30.0", default-features = false }
 
 miam-audit = { path = "crates/security/miam-audit" }
 miam-core = { path = "crates/foundation/miam-core" }
+miam-testkit = { path = "crates/testing/miam-testkit" }

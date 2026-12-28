@@ -51,7 +51,8 @@ changelog_path = "./CHANGELOG.md"
 # Keep this list in sync with the workspace members.
 changelog_include = [
     "miam-audit",
-    "miam-core"
+    "miam-core",
+    "miam-testkit",
 ]
 git_tag_enable = true
 git_release_enable = true

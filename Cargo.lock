@@ -27,6 +27,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "miam-testkit"
+version = "0.0.1"
+dependencies = [
+ "miam-audit",
+ "miam-core",
+]
+
+[[package]]
 name = "proc-macro2"
 version = "1.0.107"
 source = "registry+https://github.com/rust-lang/crates.io-index"
