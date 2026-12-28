@@ -6,7 +6,16 @@ version = 4
 name = "miam"
 version = "0.0.1"
 dependencies = [
+ "miam-audit",
  "miam-core",
+]
+
+[[package]]
+name = "miam-audit"
+version = "0.0.1"
+dependencies = [
+ "miam-core",
+ "thiserror",
 ]
 
 [[package]]
@@ -15,6 +24,14 @@ version = "0.0.1"
 dependencies = [
  "thiserror",
  "uuid",
+]
+
+[[package]]
+name = "miam-testkit"
+version = "0.0.1"
+dependencies = [
+ "miam-audit",
+ "miam-core",
 ]
 
 [[package]]
