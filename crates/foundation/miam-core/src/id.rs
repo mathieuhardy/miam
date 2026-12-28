@@ -111,7 +111,7 @@ macro_rules! define_id {
     };
 }
 
-/// Inner reprRevisionesentation of an identifier that also carries the validation rule.
+/// Inner representation of an identifier that also carries the validation rule.
 /// This trait is aimed to be applied on types used in all identifiers used in this repository and
 /// created using the macro `define_id`.
 pub trait IdRepr: Clone + Debug + Eq + Hash + Send + Sync + 'static {
