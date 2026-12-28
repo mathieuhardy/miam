@@ -22,6 +22,9 @@ dependencies = [
 [[package]]
 name = "miam-authz"
 version = "0.0.1"
+dependencies = [
+ "miam-core",
+]
 
 [[package]]
 name = "miam-core"
