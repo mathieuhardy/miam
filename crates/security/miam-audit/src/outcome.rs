@@ -1,5 +1,7 @@
 //! Possible outcome of an action recorded in this crate.
 
+use crate::{DottedName, NameValidationError};
+
 /// Possible errors raised when trying to build a failure reason.
 #[derive(Debug, thiserror::Error)]
 pub enum FailureReasonError {
@@ -19,7 +21,7 @@ pub enum FailureReasonError {
 /// `authn.wrong_password`, `rbac.role_unknown`, `store.conflict`). This value stays in the audit
 /// trail and is never returned to the caller.
 #[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
-pub struct FailureReason(&'static str);
+pub struct FailureReason(DottedName);
 
 impl FailureReason {
     /// Creates a new failure reason giving a string code.
@@ -30,18 +32,10 @@ impl FailureReason {
     /// # Returns
     /// A validated [`FailureReason`] or a [`FailureReasonError`].
     pub fn new(code: &'static str) -> Result<Self, FailureReasonError> {
-        if code.is_empty() {
-            return Err(FailureReasonError::Empty);
-        }
-
-        if !code
-            .bytes()
-            .all(|b| matches!(b, b'a'..=b'z' | b'0'..=b'9' | b'.' | b'_'))
-        {
-            return Err(FailureReasonError::InvalidChar);
-        }
-
-        Ok(Self(code))
+        DottedName::new(code).map(Self).map_err(|e| match e {
+            NameValidationError::Empty => FailureReasonError::Empty,
+            NameValidationError::InvalidChar => FailureReasonError::InvalidChar,
+        })
     }
 
     /// Returns the inner dotted code.
@@ -49,7 +43,7 @@ impl FailureReason {
     /// # Returns
     /// The dotted code as a string slice.
     pub fn get(&self) -> &'static str {
-        self.0
+        self.0.0
     }
 }
 

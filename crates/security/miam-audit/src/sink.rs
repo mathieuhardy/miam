@@ -1,4 +1,4 @@
-//! The sink is anendpoint for event. It's role is to record them to an output. It's required that
+//! The sink is an endpoint for event. Its role is to record them to an output. It's required that
 //! the user bring its own implementation (syslog, opentelemetry, etc).
 
 use crate::{AuditEvent, AuditIds};

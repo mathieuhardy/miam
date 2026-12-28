@@ -1,5 +1,7 @@
 //! Stable dotted name of an audited operation.
 
+use crate::{DottedName, NameValidationError};
+
 /// List of possible errors when building an [`AuditAction`].
 #[derive(Debug, thiserror::Error)]
 pub enum AuditActionError {
@@ -18,7 +20,7 @@ pub enum AuditActionError {
 /// as constants; the catalogue only grows. The inner value is a `&'static str`, so an action can
 /// only be built from a constant declared at compile time, not from runtime input.
 #[derive(Clone, Copy, Debug, Eq, Hash, PartialEq)]
-pub struct AuditAction(&'static str);
+pub struct AuditAction(DottedName);
 
 impl AuditAction {
     /// Builds a new [`AuditAction`] from its stable dotted name.
@@ -29,18 +31,10 @@ impl AuditAction {
     /// # Returns
     /// A validated [`AuditAction`] or an [`AuditActionError`].
     pub fn new(name: &'static str) -> Result<Self, AuditActionError> {
-        if name.is_empty() {
-            return Err(AuditActionError::Empty);
-        }
-
-        if !name
-            .bytes()
-            .all(|b| matches!(b, b'a'..=b'z' | b'0'..=b'9' | b'.' | b'_'))
-        {
-            return Err(AuditActionError::InvalidChar);
-        }
-
-        Ok(Self(name))
+        DottedName::new(name).map(Self).map_err(|e| match e {
+            NameValidationError::Empty => AuditActionError::Empty,
+            NameValidationError::InvalidChar => AuditActionError::InvalidChar,
+        })
     }
 
     /// Returns the inner dotted name.
@@ -48,7 +42,7 @@ impl AuditAction {
     /// # Returns
     /// The dotted name as a string slice.
     pub fn get(&self) -> &'static str {
-        self.0
+        self.0.0
     }
 }
 
