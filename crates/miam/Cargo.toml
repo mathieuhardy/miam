@@ -12,6 +12,7 @@ publish.workspace = true
 
 [dependencies]
 miam-audit.workspace = true
+miam-authz.workspace = true
 miam-core.workspace = true
 
 [lints]

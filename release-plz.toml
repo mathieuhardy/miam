@@ -51,6 +51,7 @@ changelog_path = "./CHANGELOG.md"
 # Keep this list in sync with the workspace members.
 changelog_include = [
     "miam-audit",
+    "miam-authz",
     "miam-core",
     "miam-testkit",
 ]
@@ -78,6 +79,10 @@ git_release_name = "v{{ version }}"
 #[[package]]
 #name = "miam-xxx"
 #git_tag_name = "{{ package }}-v{{ version }}"
+
+[[package]]
+name = "miam-authz"
+git_tag_name = "{{ package }}-v{{ version }}"
 
 [changelog]
 header = """# Changelog

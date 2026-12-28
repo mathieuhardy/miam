@@ -1,0 +1,14 @@
+[package]
+name = "miam-authz"
+version.workspace = true
+rust-version.workspace = true
+edition.workspace = true
+license-file.workspace = true
+repository.workspace = true
+description = "TODO"
+keywords = ["TODO"]
+categories = ["TODO"]
+publish.workspace = true
+
+[lints]
+workspace = true
