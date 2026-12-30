@@ -24,7 +24,7 @@ mod time;
 pub use action::Action;
 pub use actor::{ActorChain, ActorChainError, MAX_ACTOR_CHAIN_DEPTH};
 pub use attribute::{AttributeName, AttributeNameError, AttributeValue, MAX_ATTRIBUTE_NAME_LENGTH};
-pub use id::{IdCodec, IdError, IdFamily, IdRepr, StringIds};
+pub use id::{IdCodec, IdError, IdFamily, IdGenerator, IdRepr, StringIds};
 pub use resource::{ResourceId, ResourceRef, ResourceType};
 pub use store::{Revision, StoreError, Versioned, WriteCondition};
 pub use subject::{SubjectId, SubjectKind, SubjectRef};
