@@ -10,7 +10,7 @@ pub const MAX_ACTOR_CHAIN_DEPTH: usize = 4;
 pub enum ActorChainError {
     /// More than one tenant involved in the request.
     #[error("more than one tenant involved")]
-    CrossTenants,
+    TenantMismatch,
 
     /// No actors provided: use [`ActorChain::solo()`].
     #[error("no actors provided")]
@@ -29,7 +29,7 @@ pub enum ActorChainError {
 /// closest actor first (delegation, token exchange, support impersonation).
 /// Construction refuses chains that cross tenants, repeat a party or exceed the maximum depth, so
 /// every chain held by the program is well formed.
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, Eq, PartialEq)]
 pub struct ActorChain<I>
 where
     I: IdFamily,
@@ -68,7 +68,7 @@ where
         }
 
         if actors.iter().any(|a| a.tenant != subject.tenant) {
-            return Err(ActorChainError::CrossTenants);
+            return Err(ActorChainError::TenantMismatch);
         }
 
         for (i, actor) in actors.iter().enumerate() {
@@ -181,7 +181,7 @@ mod tests {
         let other = user("other-tenant", "actor");
 
         let chain = ActorChain::new(subject, vec![other]);
-        assert!(matches!(chain, Err(ActorChainError::CrossTenants)));
+        assert!(matches!(chain, Err(ActorChainError::TenantMismatch)));
     }
 
     #[test]

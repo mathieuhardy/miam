@@ -7,7 +7,7 @@ use miam_core::IdFamily;
 /// It is a value compared by equality, not a stored entity, and it is shared by every model:
 /// roles hold permissions, policies and relationship schemas refer to them, and scopes or
 /// entitlements map to them only through explicit configuration.
-#[derive(Clone, Debug, Eq, PartialEq)]
+#[derive(Clone, Debug, Eq, Hash, PartialEq)]
 pub struct Permission<I>
 where
     I: IdFamily,

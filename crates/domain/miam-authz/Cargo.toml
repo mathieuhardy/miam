@@ -11,6 +11,8 @@ categories = ["TODO"]
 publish.workspace = true
 
 [dependencies]
+thiserror.workspace = true
+
 miam-core.workspace = true
 
 [lints]
