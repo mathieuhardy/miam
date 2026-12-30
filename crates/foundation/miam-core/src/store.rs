@@ -2,10 +2,8 @@
 
 use std::hash::Hash;
 
-use thiserror::Error;
-
 /// Error shared by every store trait.
-#[derive(Debug, Error)]
+#[derive(Debug, thiserror::Error)]
 pub enum StoreError {
     /// The record does not exist.
     #[error("record not found")]
