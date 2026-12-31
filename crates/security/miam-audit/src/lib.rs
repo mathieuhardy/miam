@@ -10,6 +10,7 @@
 //!   - and an optional tamper-evident hash chain.
 
 mod action;
+mod correlation;
 mod event;
 mod id;
 mod name;
@@ -18,6 +19,7 @@ mod sink;
 mod target;
 
 pub use action::{AuditAction, AuditActionError};
+pub use correlation::CorrelationId;
 pub use event::AuditEvent;
 pub use id::AuditIds;
 pub use outcome::{AuditOutcome, FailureReason, FailureReasonError};
