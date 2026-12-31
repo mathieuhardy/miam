@@ -12,6 +12,7 @@
 mod action;
 mod event;
 mod id;
+mod name;
 mod outcome;
 mod sink;
 mod target;
@@ -22,3 +23,5 @@ pub use id::AuditIds;
 pub use outcome::{AuditOutcome, FailureReason, FailureReasonError};
 pub use sink::{AuditSink, SinkError};
 pub use target::AuditTarget;
+
+pub(crate) use name::{DottedName, NameValidationError};
