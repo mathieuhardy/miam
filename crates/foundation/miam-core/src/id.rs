@@ -439,6 +439,21 @@ impl IdCodec for uuid::Uuid {
     }
 }
 
+/// The source of new identifier values for records that the workspace creates itself, such as
+/// sessions and refresh-token families. Because the application chooses the inner representation,
+/// it also supplies the generator: a database sequence, a UUID version 7 generator, a counter in
+/// tests. A generated value still goes through the identifier constructor, so check applies.
+pub trait IdGenerator<T>: Send + Sync
+where
+    T: IdRepr,
+{
+    /// Gets the next identifier in sequence (depends on the underlying type).
+    ///
+    /// # Returns
+    /// The next identifier in sequence.
+    fn next(&self) -> T;
+}
+
 #[cfg(test)]
 mod tests {
     // Identifiers declared here are `pub` inside a private module.
