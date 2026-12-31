@@ -2,6 +2,7 @@
 //! crate of the workspace, grouped in these modules.
 //!
 //! - **action**: actions that can be made on resources.
+//! - **actor**: actors of an authorization request.
 //! - **id**: generic identifiers, declared with [`define_id!`].
 //! - **resource**: a resource that we want access to.
 //! - **store**: versioning of a record and other store related structures.
@@ -10,6 +11,7 @@
 //! - **time**: clock/time management.
 
 mod action;
+mod actor;
 mod id;
 mod resource;
 mod store;
@@ -18,6 +20,7 @@ mod tenant;
 mod time;
 
 pub use action::Action;
+pub use actor::{ActorChain, ActorChainError, MAX_ACTOR_CHAIN_DEPTH};
 pub use id::{IdCodec, IdError, IdFamily, IdRepr, StringIds};
 pub use resource::{ResourceId, ResourceRef, ResourceType};
 pub use store::{Revision, StoreError, Versioned, WriteCondition};
