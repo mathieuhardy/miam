@@ -61,6 +61,27 @@ git_release_name = "v{{ version }}"
 # Other crates use the workspace defaults: no tag, no GitHub release, no
 # changelog of their own. Their version is inherited from `[workspace.package]`,
 # so it always equals the `miam` version.
+#
+# --- Temporary: crates added after `v0.0.1` ---
+# These crates do not exist in the tree pointed to by `v0.0.1`. With the shared
+# `git_tag_name = "v{{ version }}"`, release-plz would find `v0.0.1` as their
+# "previous version", check out that commit into a worktree, and fail with
+# `cannot find package "<crate>"`.
+#
+# The per-crate pattern below matches no existing tag, so release-plz treats
+# each crate as a first release and skips the broken worktree lookup. No extra
+# tag is ever created (`git_tag_enable = false` is inherited).
+#
+# Remove each block once the first tag that contains the crate in its tree has
+# been cut (e.g. after `v0.0.2`). From then on the shared `v{{ version }}`
+# pattern works again for that crate.
+[[package]]
+name = "miam-audit"
+git_tag_name = "{{ package }}-v{{ version }}"
+
+[[package]]
+name = "miam-testkit"
+git_tag_name = "{{ package }}-v{{ version }}"
 
 [changelog]
 header = """# Changelog
