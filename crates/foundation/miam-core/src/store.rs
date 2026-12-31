@@ -67,7 +67,7 @@ impl Revision {
 
 /// A stored value together with its revision.
 ///
-/// Every stoer read returns this struct so the caller can make its next write conditional on the
+/// Every store read returns this struct so the caller can make its next write conditional on the
 /// same revision.
 #[derive(Clone, Debug, Eq, PartialEq)]
 pub struct Versioned<T> {

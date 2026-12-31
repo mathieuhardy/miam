@@ -75,6 +75,18 @@ impl Clock for FixedClock {
     }
 }
 
+/// List of possible errors related to period validation.
+#[derive(Debug, thiserror::Error)]
+pub enum PeriodError {
+    /// Range is inversed.
+    #[error("period start/end are inversed")]
+    InversedRange,
+
+    /// The period is null.
+    #[error("period is null")]
+    NullRange,
+}
+
 /// A half-open time interval: valid from not_before included to not_after excluded.
 /// At not_after the period has ended. The constructor refuses empty and reversed intervals,
 /// and contains is the only expiry test used in the workspace.
@@ -92,8 +104,16 @@ impl ValidityPeriod {
     ///
     /// # Returns
     /// An optional [`ValidityPeriod`] with provided time range (if it's valid).
-    pub fn new(not_before: UnixTimestamp, not_after: UnixTimestamp) -> Option<Self> {
-        (not_before < not_after).then_some(Self {
+    pub fn new(not_before: UnixTimestamp, not_after: UnixTimestamp) -> Result<Self, PeriodError> {
+        if not_before > not_after {
+            return Err(PeriodError::InversedRange);
+        }
+
+        if not_before == not_after {
+            return Err(PeriodError::NullRange);
+        }
+
+        Ok(Self {
             not_before,
             not_after,
         })
@@ -149,13 +169,13 @@ mod tests {
     #[test]
     fn build_validity_period() {
         let period = ValidityPeriod::new(UnixTimestamp::from_secs(1), UnixTimestamp::from_secs(10));
-        assert!(period.is_some());
+        assert!(period.is_ok());
 
         let period = ValidityPeriod::new(UnixTimestamp::from_secs(3), UnixTimestamp::from_secs(3));
-        assert!(period.is_none());
+        assert!(matches!(period, Err(PeriodError::NullRange)));
 
         let period = ValidityPeriod::new(UnixTimestamp::from_secs(10), UnixTimestamp::from_secs(1));
-        assert!(period.is_none());
+        assert!(matches!(period, Err(PeriodError::InversedRange)));
     }
 
     #[test]

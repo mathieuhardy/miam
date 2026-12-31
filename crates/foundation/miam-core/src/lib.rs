@@ -7,7 +7,7 @@
 //! - **id**: generic identifiers, declared with [`define_id!`].
 //! - **resource**: a resource that we want access to.
 //! - **store**: versioning of a record and other store related structures.
-//! - **subjet**: who's trying to perform an action on a resource.
+//! - **subject**: who's trying to perform an action on a resource.
 //! - **tenant**: everything related to tenants.
 //! - **time**: clock/time management.
 
