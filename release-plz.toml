@@ -75,13 +75,9 @@ git_release_name = "v{{ version }}"
 # Remove each block once the first tag that contains the crate in its tree has
 # been cut (e.g. after `v0.0.2`). From then on the shared `v{{ version }}`
 # pattern works again for that crate.
-[[package]]
-name = "miam-audit"
-git_tag_name = "{{ package }}-v{{ version }}"
-
-[[package]]
-name = "miam-testkit"
-git_tag_name = "{{ package }}-v{{ version }}"
+#[[package]]
+#name = "miam-xxx"
+#git_tag_name = "{{ package }}-v{{ version }}"
 
 [changelog]
 header = """# Changelog
