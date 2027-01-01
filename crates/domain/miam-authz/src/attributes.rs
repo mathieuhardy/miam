@@ -2,7 +2,7 @@
 
 use std::collections::HashSet;
 
-use miam_core::AttributeName;
+use miam_core::{AttributeName, AttributeValue, IdFamily, UnixTimestamp};
 
 /// The part of a request an attribute describes: subject, resource, action or environment.
 /// Time, network location and threat level are environment attributes. The enforcement point's
@@ -71,4 +71,25 @@ impl AttributeRequirements {
     pub fn iter(&self) -> impl Iterator<Item = (AttributeCategory, &AttributeName)> {
         self.attributes.iter().map(|(c, n)| (*c, n))
     }
+}
+
+/// All values of one attribute for one request, with the provider that supplied them and the
+/// retrieval time. An empty bag (`values` empty) is distinct from an absent attribute: the first
+/// means the provider answered with nothing to say, the second means no provider was asked or none
+/// answered. The source lets the catalogue map the bag to a trust level. The retrieval time lets
+/// the decision point reject stale values against the attribute's maximum age.
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct AttributeBag<I>
+where
+    I: IdFamily,
+{
+    /// All values supplied for this attribute, possibly empty.
+    pub values: Vec<AttributeValue>,
+
+    /// Identifier of the provider that supplied the values. Resolved to a trust level through the
+    /// tenant's attribute catalogue.
+    pub source: I::AttributeSource,
+
+    /// When the values were retrieved. Compared against the attribute's maximum age before use.
+    pub retrieved_at: UnixTimestamp,
 }
