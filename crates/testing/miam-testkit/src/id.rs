@@ -13,6 +13,7 @@ impl IdFamily for CounterIds {
     type Resource = u64;
     type Action = String;
     type ResourceType = String;
+    type AttributeSource = u64;
 }
 
 impl AuditIds for CounterIds {

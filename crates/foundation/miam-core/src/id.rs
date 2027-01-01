@@ -407,6 +407,9 @@ pub trait IdFamily: Clone + Debug + Eq + Hash + Send + Sync + 'static {
 
     /// Type of the resource, used with `Resource` to fully identify a resource.
     type ResourceType: ResourceType;
+
+    /// Source of an attribute.
+    type AttributeSource: IdRepr;
 }
 
 /// String only implementation of the trait [`IdFamily`].
@@ -421,6 +424,7 @@ impl IdFamily for StringIds {
     type Resource = String;
     type Action = String;
     type ResourceType = String;
+    type AttributeSource = String;
 }
 
 #[cfg(feature = "uuid")]
