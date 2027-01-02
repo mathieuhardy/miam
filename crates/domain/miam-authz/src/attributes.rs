@@ -1,6 +1,6 @@
 //! Attributes structures that takes part in the authorization.
 
-use std::collections::HashSet;
+use std::collections::{HashMap, HashSet};
 
 use miam_core::{AttributeName, AttributeValue, IdFamily, UnixTimestamp};
 
@@ -93,3 +93,97 @@ where
     /// When the values were retrieved. Compared against the attribute's maximum age before use.
     pub retrieved_at: UnixTimestamp,
 }
+
+/// Error returned during creation of an authorization request.
+#[derive(Debug, thiserror::Error)]
+pub enum EvaluationError {
+    /// Atttribute is missing.
+    #[error("missing attribute")]
+    MissingAttribute,
+}
+
+/// The attribute snapshot of one decision, keyed by category and name, built once by the decision
+/// point and shared by every model it evaluates. An absent attribute is distinct from an empty
+/// bag. Reading an absent attribute a rule depends on makes that rule Indeterminate, never a
+/// neutral default.
+pub struct ResolvedAttributes<I>
+where
+    I: IdFamily,
+{
+    attributes: HashMap<(AttributeCategory, AttributeName), AttributeBag<I>>,
+}
+
+impl<I> Default for ResolvedAttributes<I>
+where
+    I: IdFamily,
+{
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
+impl<I> ResolvedAttributes<I>
+where
+    I: IdFamily,
+{
+    /// Builds a new resolved attribute list.
+    ///
+    /// # Returns
+    /// A instance of [`ResolvedAttributes`].
+    pub fn new() -> Self {
+        Self {
+            attributes: HashMap::new(),
+        }
+    }
+
+    /// Inserts a new bag of attributes for a couple of category/name.
+    ///
+    /// # Arguments
+    /// * `category` - Category of attributes to be inserted.
+    /// * `name` - Name of attributes to be inserted.
+    /// * `bag` - List of attributes to insert.
+    pub fn insert(
+        &mut self,
+        category: AttributeCategory,
+        name: AttributeName,
+        bag: AttributeBag<I>,
+    ) {
+        let _ = self.attributes.insert((category, name), bag);
+    }
+
+    /// Retrieve a list of attributes.
+    ///
+    /// # Arguments
+    /// * `category` - Category of attributes to retrieve.
+    /// * `name` - Name of attributes to retrieve.
+    ///
+    /// # Returns
+    /// A reference to a [`AttributeBag`] or None.
+    pub fn get(
+        &self,
+        category: AttributeCategory,
+        name: &AttributeName,
+    ) -> Option<&AttributeBag<I>> {
+        self.attributes.get(&(category, name.clone()))
+    }
+
+    /// Retrieve a required list of attributes.
+    ///
+    /// # Arguments
+    /// * `category` - Category of attributes to retrieve.
+    /// * `name` - Name of attributes to retrieve.
+    ///
+    /// # Returns
+    /// A reference to a [`AttributeBag`] or en error.
+    pub fn require(
+        &self,
+        category: AttributeCategory,
+        name: &AttributeName,
+    ) -> Result<&AttributeBag<I>, EvaluationError> {
+        self.attributes
+            .get(&(category, name.clone()))
+            .ok_or(EvaluationError::MissingAttribute)
+    }
+}
+
+// TODO: unit-tests

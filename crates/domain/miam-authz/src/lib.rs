@@ -6,6 +6,8 @@ mod attributes;
 mod permission;
 mod request;
 
-pub use attributes::{AttributeBag, AttributeCategory, AttributeRequirements};
+pub use attributes::{
+    AttributeBag, AttributeCategory, AttributeRequirements, EvaluationError, ResolvedAttributes,
+};
 pub use permission::Permission;
 pub use request::AuthorizationRequest;
