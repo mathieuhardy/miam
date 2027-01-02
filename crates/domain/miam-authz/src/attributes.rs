@@ -186,4 +186,85 @@ where
     }
 }
 
-// TODO: unit-tests
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    use miam_core::StringIds;
+
+    #[test]
+    fn add_attribute_requirements() {
+        let mut r = AttributeRequirements::default();
+        assert_eq!(r.iter().count(), 0);
+
+        r.add(
+            AttributeCategory::Subject,
+            AttributeName::new("attr-1").expect("valid attribute name"),
+        );
+        r.add(
+            AttributeCategory::Subject,
+            AttributeName::new("attr-2").expect("valid attribute name"),
+        );
+        assert_eq!(r.iter().count(), 2);
+
+        let mut r2 = AttributeRequirements::new();
+        assert_eq!(r2.iter().count(), 0);
+
+        r2.extend(&r);
+        assert_eq!(r2.iter().count(), 2);
+    }
+
+    #[test]
+    fn add_resolved_attributes() {
+        let attr_name = AttributeName::new("attr-1").expect("valid attribute name");
+
+        let mut r = ResolvedAttributes::<StringIds>::new();
+        assert!(r.get(AttributeCategory::Subject, &attr_name).is_none());
+
+        let bag = AttributeBag::<StringIds> {
+            values: vec![
+                AttributeValue::String("v-1".to_string()),
+                AttributeValue::String("v-2".to_string()),
+            ],
+            source: "source".to_string(),
+            retrieved_at: UnixTimestamp::from_secs(0),
+        };
+
+        r.insert(AttributeCategory::Subject, attr_name.clone(), bag);
+
+        let retrieved = r.get(AttributeCategory::Subject, &attr_name);
+        assert!(retrieved.is_some());
+
+        let retrieved = retrieved.unwrap();
+        assert_eq!(retrieved.values.len(), 2);
+        assert_eq!(retrieved.source, "source".to_string());
+    }
+
+    #[test]
+    fn require_resolved_attributes() {
+        let attr_name = AttributeName::new("attr-1").expect("valid attribute name");
+
+        let mut r = ResolvedAttributes::<StringIds>::new();
+        assert!(r.get(AttributeCategory::Subject, &attr_name).is_none());
+
+        let bag = AttributeBag::<StringIds> {
+            values: vec![
+                AttributeValue::String("v-1".to_string()),
+                AttributeValue::String("v-2".to_string()),
+            ],
+            source: "source".to_string(),
+            retrieved_at: UnixTimestamp::from_secs(0),
+        };
+
+        r.insert(AttributeCategory::Subject, attr_name.clone(), bag);
+
+        let retrieved = r
+            .require(AttributeCategory::Subject, &attr_name)
+            .expect("existing bag");
+        assert_eq!(retrieved.values.len(), 2);
+        assert_eq!(retrieved.source, "source".to_string());
+
+        let retrieved = r.require(AttributeCategory::Environment, &attr_name);
+        assert!(matches!(retrieved, Err(EvaluationError::MissingAttribute)));
+    }
+}
